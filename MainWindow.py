@@ -60,6 +60,10 @@ class MainWindow(QMainWindow):
             lambda: self.go_to_student_page()
         )
 
+        self.login.loginButton.clicked.connect(
+            lambda: self.try_login()
+        )
+
 
         #
         # StudentPage buttons/connections
@@ -132,6 +136,7 @@ class MainWindow(QMainWindow):
         else:
             # TODO: go to the main page for self.login.userType
             QMessageBox.information(self, "Welcome", f"Welcome, {name}!")
+            self.go_to_student_page()
 
 
 
