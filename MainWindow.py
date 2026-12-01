@@ -6,6 +6,7 @@ import sys
 from UserTypePage import UserType
 from LoginPage import Login
 from StudentPage import Student
+from ClubPage import Club
 
 # Subclass QMainWindow to customize your application's main window
 class MainWindow(QMainWindow):
@@ -23,57 +24,91 @@ class MainWindow(QMainWindow):
         self.stackedWidget.addWidget(self.login)
         self.student = Student()
         self.stackedWidget.addWidget(self.student)
+        self.club = Club()
+        self.stackedWidget.addWidget(self.club)
 
         # Attribute to track the last page accessed
         self.lastPage = None
 
-        ### UserType page buttons
+
+        #
+        # UserType page buttons
+        #
+
         # Connect userType buttons to function
         self.userType.studentButton.clicked.connect(
-            lambda: self.go_to_login("Student")
+            lambda: self.go_to_login_page("Student")
         )
         self.userType.facultyButton.clicked.connect(
-            lambda: self.go_to_login("Faculty")
+            lambda: self.go_to_login_page("Faculty")
         )
         self.userType.adminButton.clicked.connect(
-            lambda: self.go_to_login("Admin")
+            lambda: self.go_to_login_page("Admin")
         )
 
-        ### Login page buttons
+
+        #
+        # Login page buttons
+        #
+
         # Connect login back button to function
         self.login.backButton.clicked.connect(
-            lambda: self.go_to_usertype
+            lambda: self.go_to_usertype_page()
         )
 
         self.login.studentViewButton.clicked.connect(
             lambda: self.go_to_student_page()
         )
 
-        ### StudentPage buttons
+
+        #
+        # StudentPage buttons/connections
+        #
+
         self.student.logOutButton.clicked.connect(
-            lambda: self.go_to_usertype()  
+            lambda: self.go_to_usertype_page()  
+        )
+
+        self.student.clubList.itemClicked.connect(
+            lambda: self.go_to_club_page()
+        )
+
+
+        #
+        # ClubPage buttons/connections
+        #
+
+        self.club.backToStudentButton.clicked.connect(
+            lambda: self.back_to_student_page()
         )
 
         
 
     # Goes back to previous page
-    def go_to_usertype(self):        
+    def go_to_usertype_page(self):        
         self.stackedWidget.setCurrentWidget(self.userType)
 
-    def go_to_login(self, newUserType):
-        # self.login.set_user_type(newUserType)
+    def go_to_login_page(self, newUserType):
+        self.login.set_user_type(newUserType)
         # self.set_last_page()
         self.stackedWidget.setCurrentWidget(self.login)
 
-    def set_last_page(self):
-        self.lastPage = self.stackedWidget.currentWidget()
+    # def set_last_page(self):
+    #     self.lastPage = self.stackedWidget.currentWidget()
 
     def go_to_student_page(self):
         self.student.set_upcoming_events()
         self.student.set_my_clubs_list()
         self.student.set_other_clubs_list()
         self.stackedWidget.setCurrentWidget(self.student)
-        
+
+    def go_to_club_page(self):
+        # Setup club page
+        self.stackedWidget.setCurrentWidget(self.club)
+
+    def back_to_student_page(self):
+        self.stackedWidget.setCurrentWidget(self.student)
+
     def try_login(self):
         try:
             name = self.login.check_login()

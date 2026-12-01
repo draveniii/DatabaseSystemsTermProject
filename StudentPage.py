@@ -53,6 +53,7 @@ class Student(QWidget):
 
         for row in clubs:
             self.clubList.addItem(f"{row[0]} - {row[1]}")
+            
 
     def set_other_clubs_list(self):
 
