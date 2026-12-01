@@ -5,6 +5,7 @@ import sys
 
 from UserTypePage import UserType
 from LoginPage import Login
+from StudentPage import Student
 
 # Subclass QMainWindow to customize your application's main window
 class MainWindow(QMainWindow):
@@ -20,10 +21,13 @@ class MainWindow(QMainWindow):
         self.stackedWidget.addWidget(self.userType)
         self.login = Login()
         self.stackedWidget.addWidget(self.login)
+        self.student = Student()
+        self.stackedWidget.addWidget(self.student)
 
         # Attribute to track the last page accessed
         self.lastPage = None
 
+        ### UserType page buttons
         # Connect userType buttons to function
         self.userType.studentButton.clicked.connect(
             lambda: self.go_to_login("Student")
@@ -35,27 +39,40 @@ class MainWindow(QMainWindow):
             lambda: self.go_to_login("Admin")
         )
 
+        ### Login page buttons
         # Connect login back button to function
         self.login.backButton.clicked.connect(
-            lambda: self.go_back_one_page()
+            lambda: self.go_to_usertype
         )
 
-        # Connect login button to function
-        self.login.loginButton.clicked.connect(self.try_login)
+        self.login.studentViewButton.clicked.connect(
+            lambda: self.go_to_student_page()
+        )
+
+        ### StudentPage buttons
+        self.student.logOutButton.clicked.connect(
+            lambda: self.go_to_usertype()  
+        )
+
         
 
     # Goes back to previous page
-    def go_back_one_page(self):        
-        self.stackedWidget.setCurrentWidget(self.lastPage)
+    def go_to_usertype(self):        
+        self.stackedWidget.setCurrentWidget(self.userType)
 
     def go_to_login(self, newUserType):
-        self.login.set_user_type(newUserType)
-        self.set_last_page()
+        # self.login.set_user_type(newUserType)
+        # self.set_last_page()
         self.stackedWidget.setCurrentWidget(self.login)
 
     def set_last_page(self):
         self.lastPage = self.stackedWidget.currentWidget()
 
+    def go_to_student_page(self):
+        self.student.set_upcoming_events()
+        self.student.set_my_clubs_list()
+        self.student.set_other_clubs_list()
+        self.stackedWidget.setCurrentWidget(self.student)
     def try_login(self):
         try:
             name = self.login.check_login()
