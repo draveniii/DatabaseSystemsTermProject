@@ -29,10 +29,10 @@ class Login(QWidget):
             return None
 
         if self.userType == "Student":
-            rows = db.fetch("SELECT name FROM Student WHERE id = %s", (userID,))
+            rows = db.fetch("SELECT id FROM Student WHERE id = %s", (userID,))
         else:
-            rows = db.fetch("SELECT name FROM Faculty WHERE id = %s", (userID,))
+            rows = db.fetch("SELECT id FROM Faculty WHERE id = %s", (userID,))
 
         if rows:
-            return rows[0]["name"]
+            return rows[0]["id"]
         return None
