@@ -1,6 +1,6 @@
 # MainWindow.py
 from PyQt6 import uic
-from PyQt6.QtWidgets import QMainWindow, QApplication
+from PyQt6.QtWidgets import QMainWindow, QApplication, QMessageBox
 import sys
 
 from UserTypePage import UserType
@@ -39,6 +39,9 @@ class MainWindow(QMainWindow):
         self.login.backButton.clicked.connect(
             lambda: self.go_back_one_page()
         )
+
+        # Connect login button to function
+        self.login.loginButton.clicked.connect(self.try_login)
         
 
     # Goes back to previous page
@@ -52,6 +55,19 @@ class MainWindow(QMainWindow):
 
     def set_last_page(self):
         self.lastPage = self.stackedWidget.currentWidget()
+
+    def try_login(self):
+        try:
+            name = self.login.check_login()
+        except Exception as e:
+            QMessageBox.critical(self, "Database error", str(e))
+            return
+
+        if name is None:
+            QMessageBox.warning(self, "Login failed", "ID not found.")
+        else:
+            # TODO: go to the main page for self.login.userType
+            QMessageBox.information(self, "Welcome", f"Welcome, {name}!")
 
 
 
