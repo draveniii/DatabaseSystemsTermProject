@@ -35,6 +35,8 @@ class Student(QWidget):
 
     def set_my_clubs_list(self):
 
+        self.clubList.clear()
+
         # query for clubs this student is a member of
         # cursor.execute("SELECT m.clubName, f.name AS advisor
         #                 FROM Member AS m
@@ -53,6 +55,8 @@ class Student(QWidget):
             self.clubList.addItem(f"{row[0]} - {row[1]}")
 
     def set_other_clubs_list(self):
+
+        self.otherClubList.clear()
 
         # query for clubs this student is NOT a member of
         #cursor.execute("SELECT a.clubName, f.name AS advisor

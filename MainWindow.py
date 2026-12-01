@@ -73,6 +73,7 @@ class MainWindow(QMainWindow):
         self.student.set_my_clubs_list()
         self.student.set_other_clubs_list()
         self.stackedWidget.setCurrentWidget(self.student)
+        
     def try_login(self):
         try:
             name = self.login.check_login()
