@@ -73,6 +73,10 @@ class MainWindow(QMainWindow):
             lambda: self.go_to_club_page()
         )
 
+        self.student.otherClubList.itemClicked.connect(
+                    lambda: self.go_to_club_page()
+                )
+
 
         #
         # ClubPage buttons/connections
