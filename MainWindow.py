@@ -107,6 +107,8 @@ class MainWindow(QMainWindow):
     #     self.lastPage = self.stackedWidget.currentWidget()
 
     def go_to_student_page(self):
+        # We will need to pass in the student ID that is returned from the login function to these set up functions
+        self.student.set_student_name()
         self.student.set_upcoming_events()
         self.student.set_my_clubs_list()
         self.student.set_other_clubs_list()
