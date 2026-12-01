@@ -70,12 +70,12 @@ class MainWindow(QMainWindow):
         )
 
         self.student.clubList.itemClicked.connect(
-            lambda: self.go_to_club_page()
+            lambda item: self.go_to_club_page(item, True)
         )
 
         self.student.otherClubList.itemClicked.connect(
-                    lambda: self.go_to_club_page()
-                )
+            lambda item: self.go_to_club_page(item, False)
+        )
 
 
         #
@@ -106,8 +106,15 @@ class MainWindow(QMainWindow):
         self.student.set_other_clubs_list()
         self.stackedWidget.setCurrentWidget(self.student)
 
-    def go_to_club_page(self):
+    def go_to_club_page(self, item, memberOf):
         # Setup club page
+        self.club.set_club_name(item.text())
+        self.club.set_club_advisor(item.text())
+        self.club.set_club_description(item.text())
+        self.club.set_club_members(item.text())
+        self.club.set_club_events(item.text())
+        self.club.enable_buttons(memberOf)
+
         self.stackedWidget.setCurrentWidget(self.club)
 
     def back_to_student_page(self):

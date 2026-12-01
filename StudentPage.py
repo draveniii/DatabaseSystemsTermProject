@@ -38,44 +38,30 @@ class Student(QWidget):
         self.clubList.clear()
 
         # query for clubs this student is a member of
-        # cursor.execute("SELECT m.clubName, f.name AS advisor
-        #                 FROM Member AS m
-        #                 JOIN Advise AS a ON a.clubName = m.clubName
-        #                 JOIN Faculty AS f ON f.id = a.facultyID
-        #                 WHERE m.studentID = ?;")
         clubs = [
-            ["Chess Club", "Dr. Morgan"],
-            ["Book Club", "Professor Chen"],
-            ["Art Club", "Dr. Rivera"],
-            ["Drama Club", "Professor Brooks"],
-            ["Science Club", "Dr. Patel"],
+            "Chess Club", 
+            "Book Club", 
+            "Art Club", 
+            "Drama Club",
+            "Science Club",
         ]
 
         for row in clubs:
-            self.clubList.addItem(f"{row[0]} - {row[1]}")
-            
+            self.clubList.addItem(row)
+
 
     def set_other_clubs_list(self):
 
         self.otherClubList.clear()
 
         # query for clubs this student is NOT a member of
-        #cursor.execute("SELECT a.clubName, f.name AS advisor
-        #               FROM Advise AS a
-        #                JOIN Faculty AS f ON f.id = a.facultyID
-        #                WHERE NOT EXISTS (
-        #                SELECT 1
-        #                FROM Member AS m
-        #                WHERE m.clubName = a.clubName
-        #               AND m.studentID = ?)
-
         otherClubs = [
-            ["Robotics Club", "Dr. Lucia"],
-            ["DnD Club", "Professor Jason"],
+            "Robotics Club",
+            "DnD Club",
         ]
 
         for row in otherClubs:
-            self.otherClubList.addItem(f"{row[0]} - {row[1]}")
+            self.otherClubList.addItem(row)
 
 
             
