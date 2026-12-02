@@ -98,6 +98,8 @@ class Student(QWidget):
         for row in rows:
             self.otherClubList.addItem(row["clubName"])
 
+    def set_user_id(self, user_id):
+        self.thisUserID = user_id
 
             
 

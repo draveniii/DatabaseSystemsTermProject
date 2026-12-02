@@ -3,10 +3,10 @@ from pathlib import Path
 from PyQt6 import uic
 from PyQt6.QtWidgets import QWidget
 
-class Club(QWidget):
+class FacultyClub(QWidget):
     def __init__(self):
         super().__init__()
-        ui_file = Path(__file__).resolve().with_name("ClubPage.ui")
+        ui_file = Path(__file__).resolve().with_name("FacultyClubPage.ui")
         uic.loadUi(str(ui_file), self)
 
     def set_club_name(self, clubName):
@@ -73,11 +73,14 @@ class Club(QWidget):
             item = f"Date: {row[0]} - Duration: {row[1]} - {row[2]}"
             self.eventList.addItem(item)
         
-    def enable_buttons(self, memberOf):
+    def enable_buttons(self, advisorOf):
 
-        if memberOf:
-            self.joinButton.setEnabled(False)
-            self.leaveButton.setEnabled(True)
+        if advisorOf:
+            self.createEventButton.setEnabled(True)
         else:
-            self.joinButton.setEnabled(True)
-            self.leaveButton.setEnabled(False)
+            self.createEventButton.setEnabled(False)
+
+    def set_user_id(self, user_id):
+        self.thisUserID = user_id
+            
+
