@@ -1,0 +1,7 @@
+{
+    "host": "mysql.cs.uky.edu",
+    "port": 3306,
+    "user": "rlri231",
+    "password": "P",
+    "database": "rlri231"
+}
