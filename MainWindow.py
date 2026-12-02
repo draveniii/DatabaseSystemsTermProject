@@ -104,11 +104,11 @@ class MainWindow(QMainWindow):
         )
 
         self.student.clubList.itemClicked.connect(
-            lambda item: self.go_to_club_page(item, True)
+            lambda item: self.go_to_student_club_page(item, True)
         )
 
         self.student.otherClubList.itemClicked.connect(
-            lambda item: self.go_to_club_page(item, False)
+            lambda item: self.go_to_student_club_page(item, False)
         )
 
 
@@ -121,13 +121,13 @@ class MainWindow(QMainWindow):
         )
 
         self.faculty.clubList.itemClicked.connect(
-            lambda item: self.go_to_faculty_club_page(item, True)
+            lambda club: self.go_to_faculty_club_page(club, True)
         )
 
         self.faculty.otherClubList.itemClicked.connect(
-            lambda item: self.go_to_faculty_club_page(item, False)
+            lambda club: self.go_to_faculty_club_page(club, False)
         )
-        
+
 
         #
         # StudentClub buttons/connections
@@ -186,28 +186,26 @@ class MainWindow(QMainWindow):
         self.admin.refresh()
         self.stackedWidget.setCurrentWidget(self.admin)
 
-    def go_to_student_club_page(self, item, memberOf):
+    def go_to_student_club_page(self, club, memberOf):
         # Setup student club page
-        self.studentClub.set_club_name(item.text())
-        self.studentClub.set_club_advisor(item.text())
-        self.studentClub.set_club_description(item.text())
-        self.studentClub.set_club_members(item.text())
-        self.studentClub.set_club_events(item.text())
+        self.studentClub.set_club_name(club.text())
+        self.studentClub.set_club_advisor()
+        self.studentClub.set_club_description()
+        self.studentClub.set_club_members()
+        self.studentClub.set_club_events()
         self.studentClub.enable_buttons(memberOf) 
-
         self.studentClub.set_user_id(self.student.thisUserID)  # Pass the student ID to the club page
 
         self.stackedWidget.setCurrentWidget(self.studentClub)
 
-    def go_to_faculty_club_page(self, item, advisorOf):
+    def go_to_faculty_club_page(self, club, advisorOf):
         # Setup faculty club page
-        self.facultyClub.set_club_name(item.text())
-        self.facultyClub.set_club_advisor(item.text())
-        self.facultyClub.set_club_description(item.text())
-        self.facultyClub.set_club_members(item.text())
-        self.facultyClub.set_club_events(item.text())
+        self.facultyClub.set_club_name(club.text()) #
+        self.facultyClub.set_club_advisor()
+        self.facultyClub.set_club_description()
+        self.facultyClub.set_club_members()
+        self.facultyClub.set_club_events()
         self.facultyClub.enable_buttons(advisorOf)
-
         self.facultyClub.set_user_id(self.faculty.thisUserID)  # Pass the faculty ID to the club page
 
         self.stackedWidget.setCurrentWidget(self.facultyClub)
@@ -219,8 +217,8 @@ class MainWindow(QMainWindow):
         self.stackedWidget.setCurrentWidget(self.faculty)
 
     def join_club(self):
-        # 
-        pass
+        self.studentClub.add_member()   
+        self.go_to_student_page()
 
     def try_login(self):
         try:

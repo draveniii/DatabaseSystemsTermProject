@@ -9,10 +9,17 @@ class FacultyClub(QWidget):
         ui_file = Path(__file__).resolve().with_name("FacultyClubPage.ui")
         uic.loadUi(str(ui_file), self)
 
+        self.thisUserID = None  # Initialize the thisUserID attribute
+        self.thisClubName = None  # Initialize the thisClubName attribute
+
+    def set_user_id(self, user_id):
+        self.thisUserID = user_id
+
     def set_club_name(self, clubName):
         self.clubNameLabel.setText(f"Club Name: {clubName}")
+        self.thisClubName = clubName
 
-    def set_club_advisor(self, clubName):
+    def set_club_advisor(self):
 
         # query for club advisor
         # cursor.executute("SELECT clubName
@@ -22,7 +29,7 @@ class FacultyClub(QWidget):
 
         self.advisorLabel.setText(f"Advisor: {advisor}")
 
-    def set_club_description(self, clubName):
+    def set_club_description(self):
 
         # query for club advisor
         # cursor.executute("SELECT clubDescription
@@ -33,7 +40,7 @@ class FacultyClub(QWidget):
 
         self.clubDescriptionLabel.setText(description)
 
-    def set_club_members(self, clubName):
+    def set_club_members(self):
 
         self.memberList.clear()
         
@@ -55,7 +62,7 @@ class FacultyClub(QWidget):
         for row in members:
             self.memberList.addItem(row)
 
-    def set_club_events(self, clubName):
+    def set_club_events(self):
 
         self.eventList.clear()
 
@@ -80,7 +87,6 @@ class FacultyClub(QWidget):
         else:
             self.createEventButton.setEnabled(False)
 
-    def set_user_id(self, user_id):
-        self.thisUserID = user_id
+
             
 

@@ -3,6 +3,8 @@ from pathlib import Path
 from PyQt6 import uic
 from PyQt6.QtWidgets import QWidget
 
+import db
+
 class StudentClub(QWidget):
     def __init__(self):
         super().__init__()
@@ -10,11 +12,16 @@ class StudentClub(QWidget):
         uic.loadUi(str(ui_file), self)
 
         self.thisUserID = None  # Initialize the thisUserID attribute
+        self.thisClubName = None  # Initialize the thisClubName attribute
+
+    def set_user_id(self, user_id):
+        self.thisUserID = user_id
 
     def set_club_name(self, clubName):
         self.clubNameLabel.setText(f"Club Name: {clubName}")
+        self.thisClubName = clubName
 
-    def set_club_advisor(self, clubName):
+    def set_club_advisor(self):
 
         # query for club advisor
         # cursor.executute("SELECT clubName
@@ -24,7 +31,7 @@ class StudentClub(QWidget):
 
         self.advisorLabel.setText(f"Advisor: {advisor}")
 
-    def set_club_description(self, clubName):
+    def set_club_description(self):
 
         # query for club advisor
         # cursor.executute("SELECT clubDescription
@@ -35,7 +42,7 @@ class StudentClub(QWidget):
 
         self.clubDescriptionLabel.setText(description)
 
-    def set_club_members(self, clubName):
+    def set_club_members(self):
 
         self.memberList.clear()
         
@@ -57,7 +64,7 @@ class StudentClub(QWidget):
         for row in members:
             self.memberList.addItem(row)
 
-    def set_club_events(self, clubName):
+    def set_club_events(self):
 
         self.eventList.clear()
 
@@ -84,5 +91,6 @@ class StudentClub(QWidget):
             self.joinButton.setEnabled(True)
             self.leaveButton.setEnabled(False)
 
-    def set_user_id(self, user_id):
-        self.thisUserID = user_id
+    def add_member(self):
+
+        db.execute("INSERT INTO Member (studentID, clubName, memberYear) VALUES (%s, %s, YEAR(CURDATE()) - (MONTH(CURDATE()) < 8));", (self.thisUserID, self.thisClubName))
