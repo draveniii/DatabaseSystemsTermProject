@@ -47,18 +47,6 @@ class Student(QWidget):
         "ORDER BY day, startTime " \
         "LIMIT 5; ", (self.thisUserID, self.thisUserID))
 
-        # query for the 5 next upcoming events 
-        # cursor.execute("SELECT clubName, meetingDate, startTime, endTime
-        #                 FROM Events
-        #                 WHERE do some sort of join with Member and see which clubs this student is apart of")
-        clubs = [
-            ["Chess Club", "2026-12-01", "15:00", "16:00"],
-            ["Book Club",  "2026-12-02", "16:00", "17:00"],
-            ["Art Club",   "2026-12-03", "14:00", "15:30"],
-            ["Drama Club", "2026-12-04", "15:30", "17:00"],
-            ["Science Club", "2026-12-05", "13:00", "14:00"],
-        ]
-
         # loop through each record in the cursor filling the 5 upcoming event slots
         for i in range(0, len(rows)):
             nameLabel = getattr(self, f"clubName_{i}")
