@@ -17,7 +17,6 @@ class Login(QWidget):
 
     def set_user_type(self, newUserType):
         self.userType = newUserType
-        self.label_2.setText(self.userType)
 
     # Returns the user's name if the ID is valid for the chosen user type, otherwise None
     def check_login(self):

@@ -72,10 +72,6 @@ class MainWindow(QMainWindow):
             lambda: self.go_to_usertype_page()
         )
 
-        self.login.studentViewButton.clicked.connect(
-            lambda: self.go_to_student_page()
-        )
-
         self.login.loginButton.clicked.connect(
             lambda: self.try_login()
         )
