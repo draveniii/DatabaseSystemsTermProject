@@ -4,6 +4,12 @@ from PyQt6 import uic
 from PyQt6.QtWidgets import QWidget
 import db
 
+def format_time(td):
+    minutes = int(td.total_seconds()) // 60
+    hour, minute = divmod(minutes, 60)
+    suffix = "AM" if hour % 24 < 12 else "PM"
+    return f"{(hour % 12) or 12}:{minute:02d} {suffix}"
+
 class Student(QWidget):
     def __init__(self):
         super().__init__()
@@ -22,6 +28,25 @@ class Student(QWidget):
 
     def set_upcoming_events(self):
 
+        #Large sql query to collect the 5 upcoming events/meetings
+        rows = db.fetch("SELECT e.clubName, e.eventDate AS day, e.startTime, e.endTime, " \
+        "'Event' AS kind, NULL AS classroom " \
+        "FROM Events e " \
+        "JOIN Member m ON m.clubName = e.clubName " \
+        "WHERE m.studentID = %s " \
+        "AND m.memberYear = YEAR(CURDATE()) - (MONTH(CURDATE()) < 8) " \
+        "AND TIMESTAMP(e.eventDate, e.startTime) >= NOW() " \
+        "UNION ALL " \
+        "SELECT mt.clubName, mt.meetingDate, mt.startTime, mt.endTime, " \
+        "'Meeting', mt.classroom " \
+        "FROM Meetings mt " \
+        "JOIN Member m ON m.clubName = mt.clubName " \
+        "WHERE m.studentID = %s " \
+        "AND m.memberYear = YEAR(CURDATE()) - (MONTH(CURDATE()) < 8) " \
+        "AND TIMESTAMP(mt.meetingDate, mt.startTime) >= NOW() " \
+        "ORDER BY day, startTime " \
+        "LIMIT 5; ", (self.thisUserID, self.thisUserID))
+
         # query for the 5 next upcoming events 
         # cursor.execute("SELECT clubName, meetingDate, startTime, endTime
         #                 FROM Events
@@ -35,14 +60,23 @@ class Student(QWidget):
         ]
 
         # loop through each record in the cursor filling the 5 upcoming event slots
-        for i in range(0, len(clubs)):
+        for i in range(0, len(rows)):
             nameLabel = getattr(self, f"clubName_{i}")
             dateLabel = getattr(self, f"eventDay_{i}")
             timeLabel = getattr(self, f"eventTime_{i}")
 
-            nameLabel.setText(clubs[i][0])
-            dateLabel.setText(clubs[i][1])
-            timeLabel.setText(f"{clubs[i][2]} - {clubs[i][3]}")
+            if i < len(rows):
+                row = rows[i]
+                nameLabel.setText(f"{row['clubName']} ({row['kind']})")
+                dateLabel.setText(row["day"].strftime("%a, %b %d"))
+                timeLabel.setText(
+                    f"{format_time(row['startTime'])} - {format_time(row['endTime'])}"
+                )
+            else:
+                # No row for this slot, so blank it out
+                nameLabel.setText("")
+                dateLabel.setText("")
+                timeLabel.setText("")
 
     def set_my_clubs_list(self):
 
