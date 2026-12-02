@@ -7,6 +7,7 @@ from UserTypePage import UserType
 from LoginPage import Login
 from StudentPage import Student
 from ClubPage import Club
+from AdminPage import Admin
 
 # Subclass QMainWindow to customize your application's main window
 class MainWindow(QMainWindow):
@@ -21,6 +22,10 @@ class MainWindow(QMainWindow):
 
         # Create the application's pages and add them to the stacked widget.
         # The stacked widget holds multiple pages but displays only one at a time.
+
+        # Admins manage clubs, advisors, members, and users.
+        self.admin = Admin()
+        self.stackedWidget.addWidget(self.admin)
 
         # Create the user selection page (Student, Faculty, or Admin).
         # UserType() loads the interface defined in UserTypePage.ui.
@@ -80,6 +85,9 @@ class MainWindow(QMainWindow):
         #
         # StudentPage buttons/connections
         #
+        self.admin.logOutButton.clicked.connect(
+            lambda: self.go_to_usertype_page()
+        )
 
         self.student.logOutButton.clicked.connect(
             lambda: self.go_to_usertype_page()  
@@ -134,7 +142,8 @@ class MainWindow(QMainWindow):
         pass
 
     def go_to_admin_page(self):
-        pass
+        self.admin.refresh()
+        self.stackedWidget.setCurrentWidget(self.admin)
 
     def go_to_club_page(self, item, memberOf):
         # Setup club page
