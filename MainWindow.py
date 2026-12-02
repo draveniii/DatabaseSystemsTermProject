@@ -90,9 +90,15 @@ class MainWindow(QMainWindow):
             lambda: self.back_to_student_page()
         )
 
-        
+        self.club.joinButton.clicked.connect(
+            lambda: self.join_club()
+        )
 
-    # Goes back to previous page
+
+    #
+    # Navigation functions
+    #
+
     def go_to_usertype_page(self):        
         self.stackedWidget.setCurrentWidget(self.userType)
 
@@ -105,6 +111,8 @@ class MainWindow(QMainWindow):
     #     self.lastPage = self.stackedWidget.currentWidget()
 
     def go_to_student_page(self):
+        # We will need to pass in the student ID that is returned from the login function to these set up functions
+        self.student.set_student_name()
         self.student.set_upcoming_events()
         self.student.set_my_clubs_list()
         self.student.set_other_clubs_list()
@@ -117,26 +125,29 @@ class MainWindow(QMainWindow):
         self.club.set_club_description(item.text())
         self.club.set_club_members(item.text())
         self.club.set_club_events(item.text())
-        self.club.enable_buttons(memberOf)
+        self.club.enable_buttons(memberOf) 
 
         self.stackedWidget.setCurrentWidget(self.club)
 
     def back_to_student_page(self):
         self.stackedWidget.setCurrentWidget(self.student)
 
+    def join_club(self):
+        # 
+        pass
+
     def try_login(self):
         try:
-            name = self.login.check_login()
+            id = self.login.check_login()
         except Exception as e:
             QMessageBox.critical(self, "Database error", str(e))
             return
 
-        if name is None:
+        if id is None:
             QMessageBox.warning(self, "Login failed", "ID not found.")
         else:
             # TODO: go to the main page for self.login.userType
-            QMessageBox.information(self, "Welcome", f"Welcome, {name}!")
-            self.go_to_student_page()
+            QMessageBox.information(self, "Welcome", f"Welcome, {id}!")
 
 
 

@@ -9,6 +9,15 @@ class Student(QWidget):
         ui_file = Path(__file__).resolve().with_name("StudentPage.ui")
         uic.loadUi(str(ui_file), self)
 
+    def set_student_name(self):
+
+        # query for student name
+
+        name = "Draven McConathy" 
+
+        self.nameLabel.setText(name)
+
+
     def set_upcoming_events(self):
 
         # query for the 5 next upcoming events 
