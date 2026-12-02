@@ -11,19 +11,35 @@ from ClubPage import Club
 # Subclass QMainWindow to customize your application's main window
 class MainWindow(QMainWindow):
     def __init__(self):
-        super().__init__()        
+        # super() gives access further up the inheritence hierarchy
+        # allowing for access to the initializer (QMainWindow constructor)
+        super().__init__()
 
         # MainWindow.ui was created in QT Designer then loaded here
         uic.loadUi('MainWindow.ui', self)
         self.setWindowTitle("Club Management System")
 
-        # Add pages to stackedWidget
+        # Create the application's pages and add them to the stacked widget.
+        # The stacked widget holds multiple pages but displays only one at a time.
+
+        # Create the user selection page (Student, Faculty, or Admin).
+        # UserType() loads the interface defined in UserTypePage.ui.
         self.userType = UserType()
         self.stackedWidget.addWidget(self.userType)
+
+        # Create the login page where users enter their ID.
+        # This page handles login validation through the database.
         self.login = Login()
         self.stackedWidget.addWidget(self.login)
+
+        # Create the student dashboard page.
+        # Displays the student's name, upcoming events, and club memberships.
         self.student = Student()
         self.stackedWidget.addWidget(self.student)
+
+        # Create the club details page.
+        # Displays club information, advisors, members, and events.
+        # This same page is reused for whichever club the user selects.
         self.club = Club()
         self.stackedWidget.addWidget(self.club)
 
