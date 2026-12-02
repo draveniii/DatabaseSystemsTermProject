@@ -24,45 +24,36 @@ class StudentClub(QWidget):
     def set_club_advisor(self):
 
         # query for club advisor
-        # cursor.executute("SELECT clubName
-        #                   FROM Advise
-        #                   WHERE clubName = clubName")
-        advisor = "Dr. Lucia"
+        advisor = db.fetch("SELECT f.name "
+                           "FROM Faculty f "
+                           "JOIN Advise a ON f.id = a.facultyID "
+                           "WHERE a.clubName = %s", (self.thisClubName,))
 
-        self.advisorLabel.setText(f"Advisor: {advisor}")
+        self.advisorLabel.setText(f"Advisor: {advisor[0]['name'] if advisor else 'No advisor found'}")
 
     def set_club_description(self):
 
-        # query for club advisor
-        # cursor.executute("SELECT clubDescription
-        #                   FROM Club
-        #                   WHERE name = clubName")
+        # query for club description
+        description = db.fetch("SELECT clubDescription "
+                           "FROM Club "
+                           "WHERE name = %s", (self.thisClubName,))
 
-        description = "This is the club of all clubs. You might even say this is one of the clubs of all time."
-
-        self.clubDescriptionLabel.setText(description)
+        self.clubDescriptionLabel.setText(description[0]['clubDescription'] if description else "No description found")
 
     def set_club_members(self):
 
         self.memberList.clear()
         
         # query for all members of a club
-        
-        members = [
-            "Draven McConathy",
-            "Ezlin Gibson",
-            "Ophelia Wise",
-            "Callum Gordon",
-            "Craig Blake",
-            "Leonie Bolton",
-            "Amanda Hampton",
-            "Derek Morrow",
-            "Kane Pugh",
-            "Zion Randall"
-        ]
+        members = db.fetch("SELECT s.name "
+                   "FROM Student s "
+                   "JOIN Member m "
+                   "ON s.id = m.studentID "
+                   "WHERE m.clubName = %s "
+                   "AND m.memberYear = YEAR(CURDATE()) - (MONTH(CURDATE()) < 8);", (self.thisClubName,))
 
-        for row in members:
-            self.memberList.addItem(row)
+        for member in members:
+            self.memberList.addItem(member['name'])
 
     def set_club_events(self):
 
@@ -70,16 +61,14 @@ class StudentClub(QWidget):
 
         # query for all club events including the event date, start time, end time
 
-        events = [
-            ["2026-12-01", "15:00", "16:00"],
-            ["2026-12-02", "16:00", "17:00"],
-            ["2026-12-03", "14:00", "15:30"],
-            ["2026-12-04", "15:30", "17:00"],
-            ["2026-12-05", "13:00", "14:00"],
-        ]
+        events = db.fetch("SELECT eventDate, startTime, endTime " \
+                   "FROM Events " \
+                   "WHERE clubName = %s " \
+                   "AND TIMESTAMP(eventDate, startTime) >= NOW() " \
+                   "ORDER BY eventDate, startTime;", (self.thisClubName,))
 
-        for row in events:
-            item = f"Date: {row[0]} - Duration: {row[1]} - {row[2]}"
+        for event in events:
+            item = f"Date: {event['eventDate']} - Duration: {event['startTime']} - {event['endTime']}"
             self.eventList.addItem(item)
         
     def enable_buttons(self, memberOf):
@@ -99,4 +88,4 @@ class StudentClub(QWidget):
     def remove_member(self):
         # Remove the student from the Member table for the current year
 
-        db.execute("DELETE FROM Member WHERE studentID = %s AND clubName = %s AND memberYear = YEAR(CURDATE()) - (MONTH(CURDATE()) < 8);", (self.thisUserID, self.thisClubName))
+        db.execute("DELETE FROM Member WHERE studentID = %s AND clubName = %s AND memberYear = YEAR(CURDATE()) - (MONTH(CURDATE()) < 8);", (self.thisUserID, self.thisClubName)) 

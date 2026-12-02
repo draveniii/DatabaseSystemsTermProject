@@ -113,18 +113,21 @@
             <x>10</x>
             <y>40</y>
             <width>171</width>
-            <height>20</height>
+            <height>31</height>
            </rect>
           </property>
           <property name="text">
            <string>Marching Band</string>
+          </property>
+          <property name="wordWrap">
+           <bool>true</bool>
           </property>
          </widget>
          <widget class="QLabel" name="label_6">
           <property name="geometry">
            <rect>
             <x>10</x>
-            <y>70</y>
+            <y>80</y>
             <width>171</width>
             <height>20</height>
            </rect>
@@ -142,7 +145,7 @@
           <property name="geometry">
            <rect>
             <x>10</x>
-            <y>100</y>
+            <y>110</y>
             <width>171</width>
             <height>20</height>
            </rect>
@@ -155,7 +158,7 @@
           <property name="geometry">
            <rect>
             <x>10</x>
-            <y>130</y>
+            <y>140</y>
             <width>171</width>
             <height>20</height>
            </rect>
@@ -173,7 +176,7 @@
           <property name="geometry">
            <rect>
             <x>10</x>
-            <y>160</y>
+            <y>170</y>
             <width>171</width>
             <height>20</height>
            </rect>
@@ -226,18 +229,21 @@
             <x>10</x>
             <y>40</y>
             <width>171</width>
-            <height>20</height>
+            <height>31</height>
            </rect>
           </property>
           <property name="text">
            <string>Marching Band</string>
+          </property>
+          <property name="wordWrap">
+           <bool>true</bool>
           </property>
          </widget>
          <widget class="QLabel" name="label_7">
           <property name="geometry">
            <rect>
             <x>10</x>
-            <y>70</y>
+            <y>80</y>
             <width>171</width>
             <height>20</height>
            </rect>
@@ -255,7 +261,7 @@
           <property name="geometry">
            <rect>
             <x>10</x>
-            <y>100</y>
+            <y>110</y>
             <width>171</width>
             <height>20</height>
            </rect>
@@ -268,7 +274,7 @@
           <property name="geometry">
            <rect>
             <x>10</x>
-            <y>130</y>
+            <y>140</y>
             <width>171</width>
             <height>20</height>
            </rect>
@@ -286,7 +292,7 @@
           <property name="geometry">
            <rect>
             <x>10</x>
-            <y>160</y>
+            <y>170</y>
             <width>171</width>
             <height>20</height>
            </rect>
@@ -339,18 +345,21 @@
             <x>10</x>
             <y>40</y>
             <width>171</width>
-            <height>20</height>
+            <height>31</height>
            </rect>
           </property>
           <property name="text">
            <string>Marching Band</string>
+          </property>
+          <property name="wordWrap">
+           <bool>true</bool>
           </property>
          </widget>
          <widget class="QLabel" name="label_14">
           <property name="geometry">
            <rect>
             <x>10</x>
-            <y>70</y>
+            <y>80</y>
             <width>171</width>
             <height>20</height>
            </rect>
@@ -368,7 +377,7 @@
           <property name="geometry">
            <rect>
             <x>10</x>
-            <y>100</y>
+            <y>110</y>
             <width>171</width>
             <height>20</height>
            </rect>
@@ -381,7 +390,7 @@
           <property name="geometry">
            <rect>
             <x>10</x>
-            <y>130</y>
+            <y>140</y>
             <width>171</width>
             <height>20</height>
            </rect>
@@ -399,7 +408,7 @@
           <property name="geometry">
            <rect>
             <x>10</x>
-            <y>160</y>
+            <y>170</y>
             <width>171</width>
             <height>20</height>
            </rect>
@@ -452,18 +461,21 @@
             <x>10</x>
             <y>40</y>
             <width>171</width>
-            <height>20</height>
+            <height>31</height>
            </rect>
           </property>
           <property name="text">
            <string>Marching Band</string>
+          </property>
+          <property name="wordWrap">
+           <bool>true</bool>
           </property>
          </widget>
          <widget class="QLabel" name="label_17">
           <property name="geometry">
            <rect>
             <x>10</x>
-            <y>70</y>
+            <y>80</y>
             <width>171</width>
             <height>20</height>
            </rect>
@@ -481,7 +493,7 @@
           <property name="geometry">
            <rect>
             <x>10</x>
-            <y>100</y>
+            <y>110</y>
             <width>171</width>
             <height>20</height>
            </rect>
@@ -494,7 +506,7 @@
           <property name="geometry">
            <rect>
             <x>10</x>
-            <y>130</y>
+            <y>140</y>
             <width>171</width>
             <height>20</height>
            </rect>
@@ -512,7 +524,7 @@
           <property name="geometry">
            <rect>
             <x>10</x>
-            <y>160</y>
+            <y>170</y>
             <width>171</width>
             <height>20</height>
            </rect>
@@ -565,18 +577,21 @@
             <x>10</x>
             <y>40</y>
             <width>171</width>
-            <height>20</height>
+            <height>31</height>
            </rect>
           </property>
           <property name="text">
            <string>Marching Band</string>
+          </property>
+          <property name="wordWrap">
+           <bool>true</bool>
           </property>
          </widget>
          <widget class="QLabel" name="label_23">
           <property name="geometry">
            <rect>
             <x>10</x>
-            <y>70</y>
+            <y>80</y>
             <width>171</width>
             <height>20</height>
            </rect>
@@ -594,7 +609,7 @@
           <property name="geometry">
            <rect>
             <x>10</x>
-            <y>100</y>
+            <y>110</y>
             <width>171</width>
             <height>20</height>
            </rect>
@@ -607,7 +622,7 @@
           <property name="geometry">
            <rect>
             <x>10</x>
-            <y>130</y>
+            <y>140</y>
             <width>171</width>
             <height>20</height>
            </rect>
@@ -625,7 +640,7 @@
           <property name="geometry">
            <rect>
             <x>10</x>
-            <y>160</y>
+            <y>170</y>
             <width>171</width>
             <height>20</height>
            </rect>

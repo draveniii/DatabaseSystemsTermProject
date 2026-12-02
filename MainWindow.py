@@ -105,11 +105,11 @@ class MainWindow(QMainWindow):
         )
 
         self.student.clubList.itemClicked.connect(
-            lambda item: self.go_to_student_club_page(item, True)
+            lambda club: self.go_to_student_club_page(club.text(), True)
         )
 
         self.student.otherClubList.itemClicked.connect(
-            lambda item: self.go_to_student_club_page(item, False)
+            lambda club: self.go_to_student_club_page(club.text(), False)
         )
 
 
@@ -122,11 +122,11 @@ class MainWindow(QMainWindow):
         )
 
         self.faculty.clubList.itemClicked.connect(
-            lambda club: self.go_to_faculty_club_page(club, True)
+            lambda club: self.go_to_faculty_club_page(club.text(), True)
         )
 
         self.faculty.otherClubList.itemClicked.connect(
-            lambda club: self.go_to_faculty_club_page(club, False)
+            lambda club: self.go_to_faculty_club_page(club.text(), False)
         )
 
 
@@ -156,6 +156,10 @@ class MainWindow(QMainWindow):
 
         self.facultyClub.createEventButton.clicked.connect(
             lambda: self.create_event()
+        )
+
+        self.facultyClub.memberList.itemClicked.connect(
+            lambda memberName: self.remove_member(memberName)
         )
 
     #
@@ -189,7 +193,7 @@ class MainWindow(QMainWindow):
 
     def go_to_student_club_page(self, club, memberOf):
         # Setup student club page
-        self.studentClub.set_club_name(club.text())
+        self.studentClub.set_club_name(club)
         self.studentClub.set_club_advisor()
         self.studentClub.set_club_description()
         self.studentClub.set_club_members()
@@ -201,7 +205,7 @@ class MainWindow(QMainWindow):
 
     def go_to_faculty_club_page(self, club, advisorOf):
         # Setup faculty club page
-        self.facultyClub.set_club_name(club.text()) #
+        self.facultyClub.set_club_name(club) #
         self.facultyClub.set_club_advisor()
         self.facultyClub.set_club_description()
         self.facultyClub.set_club_members()
@@ -235,6 +239,17 @@ class MainWindow(QMainWindow):
         if confirmation_dialog.exec() == 1:  # User clicked "Yes"
             self.studentClub.remove_member()   
             self.go_to_student_page()
+        else:
+            # User canceled the action, do nothing
+            pass
+
+    def remove_member(self, memberName):
+        # Show a confirmation dialog before removing the member
+        confirmation_dialog = ConfirmationDialog(f"Are you sure you want to remove {memberName.text()} from the club: {self.facultyClub.thisClubName}?")
+
+        if confirmation_dialog.exec() == 1:  # User clicked "Yes"
+            self.facultyClub.remove_member(memberName)   
+            self.go_to_faculty_club_page(self.facultyClub.thisClubName, True)
         else:
             # User canceled the action, do nothing
             pass

@@ -27,9 +27,10 @@ class Student(QWidget):
 
 
     def set_upcoming_events(self):
+        
 
         #Large sql query to collect the 5 upcoming events/meetings
-        rows = db.fetch("SELECT e.clubName, e.eventDate AS day, e.startTime, e.endTime, " \
+        upcoming_events = db.fetch("SELECT e.clubName, e.eventDate AS day, e.startTime, e.endTime, " \
         "'Event' AS kind, NULL AS classroom " \
         "FROM Events e " \
         "JOIN Member m ON m.clubName = e.clubName " \
@@ -48,13 +49,13 @@ class Student(QWidget):
         "LIMIT 5; ", (self.thisUserID, self.thisUserID))
 
         # loop through each record in the cursor filling the 5 upcoming event slots
-        for i in range(0, len(rows)):
+        for i in range(0, len(upcoming_events)):
             nameLabel = getattr(self, f"clubName_{i}")
             dateLabel = getattr(self, f"eventDay_{i}")
             timeLabel = getattr(self, f"eventTime_{i}")
 
-            if i < len(rows):
-                row = rows[i]
+            if i < len(upcoming_events):
+                row = upcoming_events[i]
                 nameLabel.setText(f"{row['clubName']} ({row['kind']})")
                 dateLabel.setText(row["day"].strftime("%a, %b %d"))
                 timeLabel.setText(
@@ -71,13 +72,13 @@ class Student(QWidget):
         self.clubList.clear()
 
         #Query to get the clubnames of a given user
-        rows = db.fetch("SELECT clubName " \
+        clubs = db.fetch("SELECT clubName " \
         "FROM Member " \
         "WHERE studentID = %s " \
         "AND memberYear = YEAR(CURDATE()) - (MONTH(CURDATE()) < 8) " \
         "ORDER BY clubName;", (self.thisUserID,),)
 
-        for row in rows:
+        for row in clubs:
             self.clubList.addItem(row["clubName"])
 
 
