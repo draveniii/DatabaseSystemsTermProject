@@ -142,6 +142,10 @@ class MainWindow(QMainWindow):
             lambda: self.join_club()
         )
 
+        self.studentClub.leaveButton.clicked.connect(
+            lambda: self.leave_club()
+        )
+
         #
         # FacultyClub buttons/connections
         #
@@ -214,9 +218,22 @@ class MainWindow(QMainWindow):
         self.stackedWidget.setCurrentWidget(self.faculty)
 
     def join_club(self):
+        # Show a confirmation dialog before joining the club
         confirmation_dialog = ConfirmationDialog(f"Would you like to join the club: {self.studentClub.thisClubName}?")
+
         if confirmation_dialog.exec() == 1:  # User clicked "Yes"
             self.studentClub.add_member()   
+            self.go_to_student_page()
+        else:
+            # User canceled the action, do nothing
+            pass
+
+    def leave_club(self):
+        # Show a confirmation dialog before leaving the club
+        confirmation_dialog = ConfirmationDialog(f"Are you sure you want to leave the club: {self.studentClub.thisClubName}?")
+
+        if confirmation_dialog.exec() == 1:  # User clicked "Yes"
+            self.studentClub.remove_member()   
             self.go_to_student_page()
         else:
             # User canceled the action, do nothing

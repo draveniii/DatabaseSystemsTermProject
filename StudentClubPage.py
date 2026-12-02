@@ -95,3 +95,8 @@ class StudentClub(QWidget):
         # Add the student to the Member table for the current year
 
         db.execute("INSERT INTO Member (studentID, clubName, memberYear) VALUES (%s, %s, YEAR(CURDATE()) - (MONTH(CURDATE()) < 8));", (self.thisUserID, self.thisClubName))
+
+    def remove_member(self):
+        # Remove the student from the Member table for the current year
+
+        db.execute("DELETE FROM Member WHERE studentID = %s AND clubName = %s AND memberYear = YEAR(CURDATE()) - (MONTH(CURDATE()) < 8);", (self.thisUserID, self.thisClubName))
