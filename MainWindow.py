@@ -118,6 +118,12 @@ class MainWindow(QMainWindow):
         self.student.set_other_clubs_list()
         self.stackedWidget.setCurrentWidget(self.student)
 
+    def go_to_faculty_page(self):
+        pass
+
+    def go_to_admin_page(self):
+        pass
+
     def go_to_club_page(self, item, memberOf):
         # Setup club page
         self.club.set_club_name(item.text())
@@ -145,9 +151,19 @@ class MainWindow(QMainWindow):
 
         if id is None:
             QMessageBox.warning(self, "Login failed", "ID not found.")
+            return
+
         else:
+            self.thisUserID = id
             # TODO: go to the main page for self.login.userType
             QMessageBox.information(self, "Welcome", f"Welcome, {id}!")
+
+            if self.login.userType == "Student":
+                self.go_to_student_page()
+            elif self.login.userType == "Faculty":
+                self.go_to_faculty_page()
+            elif self.login.userType == "Admin":
+                self.go_to_admin_page
 
 
 
