@@ -2,6 +2,7 @@
 from pathlib import Path
 from PyQt6 import uic
 from PyQt6.QtWidgets import QWidget
+import db
 
 class Student(QWidget):
     def __init__(self):
@@ -10,10 +11,11 @@ class Student(QWidget):
         uic.loadUi(str(ui_file), self)
 
     def set_student_name(self):
-
+        print(self.thisUserID)
         # query for student name
 
-        name = "Draven McConathy" 
+        rows = db.fetch("SELECT name FROM Student WHERE id = %s", (self.thisUserID,))
+        name = rows[0]["name"] if rows else None
 
         self.nameLabel.setText(name)
 

@@ -154,16 +154,18 @@ class MainWindow(QMainWindow):
             return
 
         else:
-            self.thisUserID = id
             # TODO: go to the main page for self.login.userType
             QMessageBox.information(self, "Welcome", f"Welcome, {id}!")
 
             if self.login.userType == "Student":
+                self.student.thisUserID = id
                 self.go_to_student_page()
             elif self.login.userType == "Faculty":
+                self.faculty.thisUserID = id
                 self.go_to_faculty_page()
             elif self.login.userType == "Admin":
-                self.go_to_admin_page
+                self.admin.thisUserID = id
+                self.go_to_admin_page()
 
 
 
