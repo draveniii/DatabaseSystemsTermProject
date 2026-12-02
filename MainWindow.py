@@ -6,6 +6,7 @@ import sys
 from UserTypePage import UserType
 from LoginPage import Login
 from StudentPage import Student
+from FacultyPage import Faculty
 from ClubPage import Club
 from AdminPage import Admin
 
@@ -37,6 +38,11 @@ class MainWindow(QMainWindow):
         # Displays the student's name, upcoming events, and club memberships.
         self.student = Student()
         self.stackedWidget.addWidget(self.student)
+
+        # Create the advisor dashboard page
+        # Displays the advisors name, upcoming events, and clubs they manage
+        self.faculty = Faculty()
+        self.stackedWidget.addWidget(self.faculty)
 
         # Create the club details page.
         # Displays club information, advisors, members, and events.
@@ -103,6 +109,22 @@ class MainWindow(QMainWindow):
 
 
         #
+        # FacultyPage buttons/connections
+        #
+
+        self.faculty.logOutButton.clicked.connect(
+            lambda: self.go_to_usertype_page()
+        )
+
+        self.faculty.clubList.itemClicked.connect(
+            lambda item: self.go_to_club_page(item, True)
+        )
+
+        self.faculty.otherClubList.itemClicked.connect(
+            lambda item: self.go_to_club_page(item, False)
+        )
+
+        #
         # ClubPage buttons/connections
         #
 
@@ -131,7 +153,6 @@ class MainWindow(QMainWindow):
     #     self.lastPage = self.stackedWidget.currentWidget()
 
     def go_to_student_page(self):
-        # We will need to pass in the student ID that is returned from the login function to these set up functions
         self.student.set_student_name()
         self.student.set_upcoming_events()
         self.student.set_my_clubs_list()
@@ -139,7 +160,11 @@ class MainWindow(QMainWindow):
         self.stackedWidget.setCurrentWidget(self.student)
 
     def go_to_faculty_page(self):
-        pass
+        self.faculty.set_faculty_name()
+        self.faculty.set_upcoming_events()
+        self.faculty.set_my_clubs_list()
+        self.faculty.set_other_clubs_list()
+        self.stackedWidget.setCurrentWidget(self.faculty)
 
     def go_to_admin_page(self):
         self.admin.refresh()
