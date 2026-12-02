@@ -82,31 +82,33 @@ class Student(QWidget):
 
         self.clubList.clear()
 
-        # query for clubs this student is a member of
-        clubs = [
-            "Chess Club", 
-            "Book Club", 
-            "Art Club", 
-            "Drama Club",
-            "Science Club",
-        ]
+        #Query to get the clubnames of a given user
+        rows = db.fetch("SELECT clubName " \
+        "FROM Member " \
+        "WHERE studentID = %s " \
+        "AND memberYear = YEAR(CURDATE()) - (MONTH(CURDATE()) < 8) " \
+        "ORDER BY clubName;", (self.thisUserID,),)
 
-        for row in clubs:
-            self.clubList.addItem(row)
+        for row in rows:
+            self.clubList.addItem(row["clubName"])
 
 
     def set_other_clubs_list(self):
 
         self.otherClubList.clear()
 
-        # query for clubs this student is NOT a member of
-        otherClubs = [
-            "Robotics Club",
-            "DnD Club",
-        ]
+        rows = db.fetch("SELECT c.name AS clubName " \
+        "FROM Club c " \
+        "WHERE NOT EXISTS " \
+        "(SELECT 1 " \
+        "FROM Member m " \
+        "WHERE m.clubName = c.name " \
+        "AND m.studentID = %s " \
+        "AND m.memberYear = YEAR(CURDATE()) - (MONTH(CURDATE()) < 8)) " \
+        "ORDER BY c.name;", (self.thisUserID,),)
 
-        for row in otherClubs:
-            self.otherClubList.addItem(row)
+        for row in rows:
+            self.otherClubList.addItem(row["clubName"])
 
 
             
