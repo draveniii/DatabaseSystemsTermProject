@@ -3,6 +3,7 @@ from pathlib import Path
 from PyQt6 import uic
 from PyQt6.QtWidgets import QWidget, QTableWidgetItem, QMessageBox, QInputDialog
 import mysql.connector
+from datetime import date
 import db
 
 class Admin(QWidget):
@@ -11,14 +12,29 @@ class Admin(QWidget):
         ui_file = Path(__file__).resolve().with_name("AdminPage.ui")
         uic.loadUi(str(ui_file), self)
 
-        # TODO: set yearSpin to the current school year
+        # Start the year box on the current school year.
+        # School years are named by the year they start in (Aug-Jul), the same
+        # rule Colton's queries use: YEAR(CURDATE()) - (MONTH(CURDATE()) < 8).
+        # Done in Python, not SQL, because this runs at app startup before the
+        # database connection has been checked at login.
+        today = date.today()
+        if today.month >= 8:
+            schoolYear = today.year
+        else:
+            schoolYear = today.year - 1
+        self.yearSpin.setValue(schoolYear)
 
         #
         # Buttons/inputs that stay on this page are connected here.
         # (Log Out and clicking a club change pages, so MainWindow connects those.)
         #
 
-        # TODO: yearSpin changed            -> set_club_table
+        # Refill the club table whenever the year changes
+        # (connected after setValue above, so setting the starting year doesn't trigger it)
+        self.yearSpin.valueChanged.connect(
+            lambda: self.set_club_table()
+        )
+
         # TODO: createClubButton clicked    -> create_club
         # TODO: userTypeCombo changed       -> set_user_table
         # TODO: userSearchEdit text changed -> set_user_table
