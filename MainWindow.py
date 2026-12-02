@@ -10,6 +10,7 @@ from FacultyPage import Faculty
 from StudentClubPage import StudentClub
 from FacultyClubPage import FacultyClub
 from AdminPage import Admin
+from ConfirmationDialog import ConfirmationDialog
 
 # Subclass QMainWindow to customize your application's main window
 class MainWindow(QMainWindow):
@@ -162,11 +163,7 @@ class MainWindow(QMainWindow):
 
     def go_to_login_page(self, newUserType):
         self.login.set_user_type(newUserType)
-        # self.set_last_page()
         self.stackedWidget.setCurrentWidget(self.login)
-
-    # def set_last_page(self):
-    #     self.lastPage = self.stackedWidget.currentWidget()
 
     def go_to_student_page(self):
         self.student.set_student_name()
@@ -217,8 +214,13 @@ class MainWindow(QMainWindow):
         self.stackedWidget.setCurrentWidget(self.faculty)
 
     def join_club(self):
-        self.studentClub.add_member()   
-        self.go_to_student_page()
+        confirmation_dialog = ConfirmationDialog(f"Would you like to join the club: {self.studentClub.thisClubName}?")
+        if confirmation_dialog.exec() == 1:  # User clicked "Yes"
+            self.studentClub.add_member()   
+            self.go_to_student_page()
+        else:
+            # User canceled the action, do nothing
+            pass
 
     def try_login(self):
         try:

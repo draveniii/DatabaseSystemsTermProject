@@ -92,5 +92,6 @@ class StudentClub(QWidget):
             self.leaveButton.setEnabled(False)
 
     def add_member(self):
+        # Add the student to the Member table for the current year
 
         db.execute("INSERT INTO Member (studentID, clubName, memberYear) VALUES (%s, %s, YEAR(CURDATE()) - (MONTH(CURDATE()) < 8));", (self.thisUserID, self.thisClubName))
