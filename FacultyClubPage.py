@@ -3,6 +3,7 @@ from pathlib import Path
 from PyQt6 import uic
 from PyQt6.QtWidgets import QWidget
 
+from TimeFormatter import format_time
 import db
 
 class FacultyClub(QWidget):
@@ -71,7 +72,7 @@ class FacultyClub(QWidget):
                    "ORDER BY eventDate, startTime;", (self.thisClubName,))
         
         for event in events:
-            item = f"Date: {event['eventDate']} - Duration: {event['startTime']} - {event['endTime']}"
+            item = f"Date: {event['eventDate'].strftime('%a, %b %d')} - Duration: {format_time(event['startTime'])} - {format_time(event['endTime'])}"
             self.eventList.addItem(item)
         
     def enable_buttons(self, advisorOf):
