@@ -23,10 +23,6 @@ class MainWindow(QMainWindow):
         # Create the application's pages and add them to the stacked widget.
         # The stacked widget holds multiple pages but displays only one at a time.
 
-        # Admins manage clubs, advisors, members, and users.
-        self.admin = Admin()
-        self.stackedWidget.addWidget(self.admin)
-
         # Create the user selection page (Student, Faculty, or Admin).
         # UserType() loads the interface defined in UserTypePage.ui.
         self.userType = UserType()
@@ -47,6 +43,10 @@ class MainWindow(QMainWindow):
         # This same page is reused for whichever club the user selects.
         self.club = Club()
         self.stackedWidget.addWidget(self.club)
+
+        # Admins manage clubs, advisors, members, and users.
+        self.admin = Admin()
+        self.stackedWidget.addWidget(self.admin)
 
         # Attribute to track the last page accessed
         self.lastPage = None
