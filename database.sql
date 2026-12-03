@@ -1,13 +1,10 @@
-
-
-
-drop table if exists Student;
-drop table if exists Club;
+drop table if exists Meetings;
+drop table if exists Events;
+drop table if exists Advise;
 drop table if exists Member;
 drop table if exists Faculty;
-drop table if exists Advise;
-drop table if exists Events;
-drop table if exists Meetings;
+drop table if exists Club;
+drop table if exists Student;
 
 create table Student (
     id char(9) primary key,
