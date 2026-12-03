@@ -70,7 +70,11 @@ insert into Faculty (id, name) values
 ('200000005', 'Dr. Elena Vasquez'),
 ('200000006', 'Prof. Samuel Brooks'),
 ('200000007', 'Dr. Hannah Lindqvist'),
-('200000008', 'Prof. Marcus Chen');
+('200000008', 'Prof. Marcus Chen'),
+('200000009', 'Dr. Aisha Rahman'),
+('200000010', 'Prof. Thomas Nakamura'),
+('200000011', 'Dr. Olivia Petrov'),
+('200000012', 'Prof. Daniel Mensah');
 
 
 -- ---------------------------------------------------------------------------
@@ -136,25 +140,25 @@ insert into Advise (facultyID, clubName, adviseYear) values
 ('200000001', 'Drama Club', 2025),
 ('200000001', 'Drama Club', 2026),
 -- Book Club
-('200000006', 'Book Club', 2024),
-('200000006', 'Book Club', 2025),
+('200000009', 'Book Club', 2024),
+('200000009', 'Book Club', 2025),
 ('200000005', 'Book Club', 2026),
 -- Anime Club
-('200000008', 'Anime Club', 2024),
-('200000004', 'Anime Club', 2025),
-('200000004', 'Anime Club', 2026),
+('200000010', 'Anime Club', 2024),
+('200000010', 'Anime Club', 2025),
+('200000010', 'Anime Club', 2026),
 -- Hiking & Outdoors Club
 ('200000003', 'Hiking & Outdoors Club', 2024),
 ('200000003', 'Hiking & Outdoors Club', 2025),
-('200000003', 'Hiking & Outdoors Club', 2026),
+('200000011', 'Hiking & Outdoors Club', 2026),
 -- Entrepreneurship Club
-('200000005', 'Entrepreneurship Club', 2024),
-('200000002', 'Entrepreneurship Club', 2025),
-('200000002', 'Entrepreneurship Club', 2026),
+('200000011', 'Entrepreneurship Club', 2024),
+('200000011', 'Entrepreneurship Club', 2025),
+('200000012', 'Entrepreneurship Club', 2026),
 -- Volunteer Corps
-('200000001', 'Volunteer Corps', 2024),
-('200000007', 'Volunteer Corps', 2025),
-('200000005', 'Volunteer Corps', 2026);
+('200000012', 'Volunteer Corps', 2024),
+('200000012', 'Volunteer Corps', 2025),
+('200000009', 'Volunteer Corps', 2026);
 
 
 -- ---------------------------------------------------------------------------
