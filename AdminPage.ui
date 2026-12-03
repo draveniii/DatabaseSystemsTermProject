@@ -65,10 +65,16 @@
        <verstretch>5</verstretch>
       </sizepolicy>
      </property>
+     <property name="minimumSize">
+      <size>
+       <width>0</width>
+       <height>210</height>
+      </size>
+     </property>
      <property name="maximumSize">
       <size>
        <width>16777215</width>
-       <height>270</height>
+       <height>210</height>
       </size>
      </property>
      <layout class="QHBoxLayout" name="horizontalLayout_3">
@@ -80,7 +86,7 @@
            <x>0</x>
            <y>0</y>
            <width>191</width>
-           <height>251</height>
+           <height>188</height>
           </rect>
          </property>
          <property name="frameShape">
@@ -193,7 +199,7 @@
            <x>0</x>
            <y>0</y>
            <width>191</width>
-           <height>251</height>
+           <height>188</height>
           </rect>
          </property>
          <property name="frameShape">
@@ -306,7 +312,7 @@
            <x>0</x>
            <y>0</y>
            <width>191</width>
-           <height>251</height>
+           <height>188</height>
           </rect>
          </property>
          <property name="frameShape">
@@ -419,7 +425,7 @@
            <x>0</x>
            <y>0</y>
            <width>191</width>
-           <height>251</height>
+           <height>188</height>
           </rect>
          </property>
          <property name="frameShape">
@@ -532,7 +538,7 @@
            <x>0</x>
            <y>0</y>
            <width>191</width>
-           <height>251</height>
+           <height>188</height>
           </rect>
          </property>
          <property name="frameShape">
