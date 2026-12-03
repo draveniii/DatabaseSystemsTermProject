@@ -23,6 +23,15 @@ class Faculty(QWidget):
 
     def set_upcoming_events(self):
 
+        for i in range(5):
+            nameLabel = getattr(self, f"clubName_{i}")
+            dateLabel = getattr(self, f"eventDay_{i}")
+            timeLabel = getattr(self, f"eventTime_{i}")
+
+            nameLabel.setText("")
+            dateLabel.setText("")
+            timeLabel.setText("")
+
         #Large sql query to collect the 5 upcoming events/meetings
         upcoming_events = db.fetch("SELECT e.clubName, e.eventDate AS day, e.startTime, e.endTime, " \
         "'Event' AS kind, NULL AS classroom " \
