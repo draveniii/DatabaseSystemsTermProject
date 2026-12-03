@@ -1,11 +1,14 @@
 #AdminPage.py
 from pathlib import Path
 from PyQt6 import uic
-from PyQt6.QtWidgets import QWidget, QTableWidgetItem, QMessageBox, QInputDialog
+from PyQt6.QtWidgets import (QWidget, QTableWidgetItem, QMessageBox, QInputDialog,
+                             QDialog, QVBoxLayout, QPushButton)
 from datetime import date
 import db
 from TimeFormatter import format_time
 from ConfirmationDialog import ConfirmationDialog
+from FacultyClubPage import FacultyClub
+from EventDialog import EventDialog
 
 class Admin(QWidget):
     def __init__(self):
@@ -40,6 +43,48 @@ class Admin(QWidget):
         )
         self.deleteUserButton.clicked.connect(
             lambda: self.delete_user()
+        )
+
+        # Club window
+        # Clicking a club opens Draven's faculty club page in a popup window,
+        # with the admin buttons added to the bottom row
+        self.clubPage = FacultyClub()
+        self.clubPage.backToFacultyButton.setText("Back")
+
+        self.deleteClubButton = QPushButton("Delete Club")
+        self.assignAdvisorButton = QPushButton("Assign Advisor")
+        self.addStudentButton = QPushButton("Add Student")
+        self.removeStudentButton = QPushButton("Remove Student")
+        self.clubPage.navigation.layout().addWidget(self.deleteClubButton)
+        self.clubPage.navigation.layout().addWidget(self.assignAdvisorButton)
+        self.clubPage.navigation.layout().addWidget(self.addStudentButton)
+        self.clubPage.navigation.layout().addWidget(self.removeStudentButton)
+
+        self.clubWindow = QDialog(self)
+        self.clubWindow.resize(900, 600)
+        layout = QVBoxLayout(self.clubWindow)
+        layout.addWidget(self.clubPage)
+
+        self.clubTable.cellClicked.connect(
+            lambda row, column: self.open_club(row)
+        )
+        self.clubPage.backToFacultyButton.clicked.connect(
+            lambda: self.clubWindow.close()
+        )
+        self.clubPage.createEventButton.clicked.connect(
+            lambda: self.create_event(self.openClub)
+        )
+        self.deleteClubButton.clicked.connect(
+            lambda: self.delete_club(self.openClub)
+        )
+        self.assignAdvisorButton.clicked.connect(
+            lambda: self.assign_advisor(self.openClub, self.yearSpin.value())
+        )
+        self.addStudentButton.clicked.connect(
+            lambda: self.add_student(self.openClub, self.yearSpin.value())
+        )
+        self.removeStudentButton.clicked.connect(
+            lambda: self.remove_student(self.openClub, self.yearSpin.value())
         )
 
 
@@ -127,8 +172,61 @@ class Admin(QWidget):
 
 
     #
-    # Club page admin buttons
-    # (MainWindow will call these with the club that is open)
+    # Club window
+    #
+
+    # Runs when a club in the table is clicked
+    def open_club(self, row):
+        self.openClub = self.clubTable.item(row, 0).text()
+        self.clubWindow.setWindowTitle(self.openClub)
+        self.show_club()
+        self.clubWindow.exec()   # waits here until the window is closed
+
+        # the club may have changed, so reload the admin page
+        self.refresh()
+
+    # Fill the club window for the open club and the year in the year box
+    def show_club(self):
+        name = self.openClub
+        year = self.yearSpin.value()
+
+        # reuse Draven's functions for the name, description and events
+        self.clubPage.set_club_name(name)
+        self.clubPage.set_club_description()
+        self.clubPage.set_club_events()
+
+        # advisor and members for the chosen year
+        advisor = db.fetch("SELECT f.name FROM Advise a " \
+        "JOIN Faculty f ON f.id = a.facultyID " \
+        "WHERE a.clubName = %s AND a.adviseYear = %s;", (name, year))
+        if len(advisor) == 0:
+            self.clubPage.advisorLabel.setText("Advisor (" + str(year) + "): none")
+        else:
+            self.clubPage.advisorLabel.setText("Advisor (" + str(year) + "): " + advisor[0]["name"])
+
+        members = db.fetch("SELECT s.name FROM Member m " \
+        "JOIN Student s ON s.id = m.studentID " \
+        "WHERE m.clubName = %s AND m.memberYear = %s " \
+        "ORDER BY s.name;", (name, year))
+        self.clubPage.memberList.clear()
+        for m in members:
+            self.clubPage.memberList.addItem(m["name"])
+
+    # Uses Colton's event popup and insert
+    def create_event(self, clubName):
+        dialog = EventDialog(clubName, self)
+        if dialog.exec() != QDialog.DialogCode.Accepted:
+            return
+
+        try:
+            self.clubPage.create_event(dialog.get_event_data())
+        except Exception as e:
+            QMessageBox.warning(self, "Error", str(e))
+        self.show_club()
+
+
+    #
+    # Club window admin buttons
     #
 
     def delete_club(self, clubName):
@@ -142,6 +240,7 @@ class Admin(QWidget):
         self.run_sql("DELETE FROM Events WHERE clubName = %s;", (clubName,))
         self.run_sql("DELETE FROM Meetings WHERE clubName = %s;", (clubName,))
         self.run_sql("DELETE FROM Club WHERE name = %s;", (clubName,))
+        self.clubWindow.close()
 
     def assign_advisor(self, clubName, year):
         # make a dropdown list like "200000001 - Dr. Margaret Holloway"
@@ -159,6 +258,7 @@ class Admin(QWidget):
         self.run_sql("DELETE FROM Advise WHERE clubName = %s AND adviseYear = %s;", (clubName, year))
         self.run_sql("INSERT INTO Advise (facultyID, clubName, adviseYear) VALUES (%s, %s, %s);",
                      (facultyID, clubName, year))
+        self.show_club()
 
     def add_student(self, clubName, year):
         studentID, ok = QInputDialog.getText(self, "Add Student", "Student ID:")
@@ -167,6 +267,7 @@ class Admin(QWidget):
 
         self.run_sql("INSERT INTO Member (studentID, clubName, memberYear) VALUES (%s, %s, %s);",
                      (studentID, clubName, year))
+        self.show_club()
 
     def remove_student(self, clubName, year):
         # make a dropdown list of the club's members
@@ -191,6 +292,7 @@ class Admin(QWidget):
 
         self.run_sql("DELETE FROM Member WHERE studentID = %s AND clubName = %s AND memberYear = %s;",
                      (studentID, clubName, year))
+        self.show_club()
 
 
     #
