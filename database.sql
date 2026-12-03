@@ -56,7 +56,9 @@ create table Advise (
     --   * one faculty member can still advise many clubs (and many years).
     -- The old key, (facultyID, clubName), allowed several faculty to advise the
     -- same club at once and could not record which year someone advised.
-    primary key (clubName, adviseYear)
+    primary key (clubName, adviseYear),
+
+    constraint uq_advise_faculty_year unique (facultyID, adviseYear)
 );
 
 create table Events (
