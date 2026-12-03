@@ -48,6 +48,10 @@ class Admin(QWidget):
         self.set_club_table()
         self.set_user_table()
 
+    # Called by MainWindow at login to store the admin's ID (same as the other pages)
+    def set_user_id(self, user_id):
+        self.thisUserID = user_id
+
 
     #
     # Top section
