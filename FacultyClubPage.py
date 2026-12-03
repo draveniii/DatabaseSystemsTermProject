@@ -64,15 +64,22 @@ class FacultyClub(QWidget):
 
         self.eventList.clear()
 
-        # query for all events of a club
-        events = db.fetch("SELECT eventDate, startTime, endTime " \
+        # query for all events and meetings of a club
+        events = db.fetch("SELECT eventDate AS day, startTime, endTime, " \
+                   "'Event' AS kind, NULL AS classroom " \
                    "FROM Events " \
                    "WHERE clubName = %s " \
                    "AND TIMESTAMP(eventDate, startTime) >= NOW() " \
-                   "ORDER BY eventDate, startTime;", (self.thisClubName,))
+                   "UNION ALL " \
+                   "SELECT meetingDate, startTime, endTime, " \
+                   "'Meeting', classroom " \
+                   "FROM Meetings " \
+                   "WHERE clubName = %s " \
+                   "AND TIMESTAMP(meetingDate, startTime) >= NOW() " \
+                   "ORDER BY day, startTime;", (self.thisClubName, self.thisClubName))
         
         for event in events:
-            item = f"Date: {event['eventDate'].strftime('%a, %b %d')} - Duration: {format_time(event['startTime'])} - {format_time(event['endTime'])}"
+            item = f"Date: {event['day'].strftime('%a, %b %d')} - Duration: {format_time(event['startTime'])} - {format_time(event['endTime'])}"
             self.eventList.addItem(item)
         
     def enable_buttons(self, advisorOf):
