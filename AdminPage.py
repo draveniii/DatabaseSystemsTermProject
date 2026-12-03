@@ -5,6 +5,7 @@ from PyQt6.QtWidgets import QWidget, QTableWidgetItem, QMessageBox, QInputDialog
 import mysql.connector
 from datetime import date
 import db
+from TimeFormatter import format_time
 
 class Admin(QWidget):
     def __init__(self):
@@ -12,11 +13,7 @@ class Admin(QWidget):
         ui_file = Path(__file__).resolve().with_name("AdminPage.ui")
         uic.loadUi(str(ui_file), self)
 
-        # Start the year box on the current school year.
-        # School years are named by the year they start in (Aug-Jul), the same
-        # rule Colton's queries use: YEAR(CURDATE()) - (MONTH(CURDATE()) < 8).
-        # Done in Python, not SQL, because this runs at app startup before the
-        # database connection has been checked at login.
+        # pull the current school year and parse up to august
         today = date.today()
         if today.month >= 8:
             schoolYear = today.year
@@ -24,10 +21,8 @@ class Admin(QWidget):
             schoolYear = today.year - 1
         self.yearSpin.setValue(schoolYear)
 
-        #
         # Buttons/inputs that stay on this page are connected here.
         # (Log Out and clicking a club change pages, so MainWindow connects those.)
-        #
 
         # Refill the club table whenever the year changes
         # (connected after setValue above, so setting the starting year doesn't trigger it)
@@ -60,7 +55,38 @@ class Admin(QWidget):
     # Fill the 5 upcoming cards (clubName_i, eventDay_i, eventTime_i)
     # Same as the student version, but for ALL clubs instead of one student's clubs
     def set_upcoming_events(self):
-        pass
+        # Next 5 events/meetings across all clubs (no member/advise join like the student
+        # and faculty versions, since the admin sees everything)
+        upcoming_events = db.fetch("SELECT e.clubName, e.eventDate AS day, e.startTime, e.endTime, " \
+        "'Event' AS kind, NULL AS classroom " \
+        "FROM Events e " \
+        "WHERE TIMESTAMP(e.eventDate, e.startTime) >= NOW() " \
+        "UNION ALL " \
+        "SELECT mt.clubName, mt.meetingDate, mt.startTime, mt.endTime, " \
+        "'Meeting', mt.classroom " \
+        "FROM Meetings mt " \
+        "WHERE TIMESTAMP(mt.meetingDate, mt.startTime) >= NOW() " \
+        "ORDER BY day, startTime " \
+        "LIMIT 5; ")
+
+        # Always loop over all 5 cards so empty ones get blanked out
+        for i in range(5):
+            nameLabel = getattr(self, f"clubName_{i}")
+            dateLabel = getattr(self, f"eventDay_{i}")
+            timeLabel = getattr(self, f"eventTime_{i}")
+
+            if i < len(upcoming_events):
+                row = upcoming_events[i]
+                nameLabel.setText(f"{row['clubName']} ({row['kind']})")
+                dateLabel.setText(row["day"].strftime("%a, %b %d"))
+                timeLabel.setText(
+                    f"{format_time(row['startTime'])} - {format_time(row['endTime'])}"
+                )
+            else:
+                # No row for this slot, so blank it out
+                nameLabel.setText("")
+                dateLabel.setText("")
+                timeLabel.setText("")
 
 
     #
