@@ -1,6 +1,6 @@
 # MainWindow.py
 from PyQt6 import uic
-from PyQt6.QtWidgets import QMainWindow, QApplication, QMessageBox
+from PyQt6.QtWidgets import QMainWindow, QApplication, QMessageBox, QDialog
 import sys
 
 from UserTypePage import UserType
@@ -11,6 +11,7 @@ from StudentClubPage import StudentClub
 from FacultyClubPage import FacultyClub
 from AdminPage import Admin
 from ConfirmationDialog import ConfirmationDialog
+from EventDialog import EventDialog
 
 # Subclass QMainWindow to customize your application's main window
 class MainWindow(QMainWindow):
@@ -279,6 +280,17 @@ class MainWindow(QMainWindow):
                 self.admin.set_user_id(id)
                 self.go_to_admin_page()
 
+    def create_event(self):
+        dialog = EventDialog(self.facultyClub.thisClubName, self)
+
+        if dialog.exec() == QDialog.DialogCode.Accepted:
+            try:
+                self.facultyClub.create_event(dialog.get_event_data())
+            except Exception as e:
+                QMessageBox.critical(self, "Could not create", str(e))
+                return
+
+            self.go_to_faculty_club_page(self.facultyClub.thisClubName, True)
 
 
 if __name__ == '__main__':

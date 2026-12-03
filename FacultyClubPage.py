@@ -94,6 +94,22 @@ class FacultyClub(QWidget):
                    "AND clubName = %s " \
                    "AND memberYear = YEAR(CURDATE()) - (MONTH(CURDATE()) < 8);", (studentID, self.thisClubName))
 
+    def create_event(self, data):
+        if data["type"] == "Meeting":
+            sql = "INSERT INTO Meetings " \
+            "(meetingDate, startTime, clubName, endTime, classroom, meetingDescription) " \
+            "VALUES (%s, %s, %s, %s, %s, %s)"
+            params = (data["date"], data["start"], self.thisClubName,
+                    data["end"], data["classroom"], data["description"])
+        else:
+            sql = "INSERT INTO Events " \
+            "(eventDate, startTime, clubName, endTime, eventDescription) " \
+            "VALUES (%s, %s, %s, %s, %s)"
+            params = (data["date"], data["start"], self.thisClubName,
+                    data["end"], data["description"])
+        print("Executing insertion.")
+        db.execute(sql, params)
+
 
             
 
