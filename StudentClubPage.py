@@ -24,11 +24,12 @@ class StudentClub(QWidget):
 
     def set_club_advisor(self):
 
-        # query for club advisor
+        # query for club advisor for the current year
         advisor = db.fetch("SELECT f.name "
                            "FROM Faculty f "
                            "JOIN Advise a ON f.id = a.facultyID "
-                           "WHERE a.clubName = %s", (self.thisClubName,))
+                           "WHERE a.clubName = %s "
+                           "AND a.adviseYear = YEAR(CURDATE()) - (MONTH(CURDATE()) < 8)", (self.thisClubName,))
 
         self.advisorLabel.setText(f"Advisor: {advisor[0]['name'] if advisor else 'No advisor found'}")
 
@@ -66,7 +67,12 @@ class StudentClub(QWidget):
                    "FROM Events " \
                    "WHERE clubName = %s " \
                    "AND TIMESTAMP(eventDate, startTime) >= NOW() " \
-                   "ORDER BY eventDate, startTime;", (self.thisClubName,))
+                   "UNION ALL " \
+                   "SELECT meetingDate AS eventDate, startTime, endTime " \
+                    "FROM Meetings " \
+                    "WHERE clubName = %s " \
+                   "AND TIMESTAMP(meetingDate, startTime) >= NOW() " \
+                   "ORDER BY eventDate, startTime;", (self.thisClubName, self.thisClubName))
 
         for event in events:
             item = f"Date: {event['eventDate'].strftime('%a, %b %d')} - Duration: {format_time(event['startTime'])} - {format_time(event['endTime'])}"

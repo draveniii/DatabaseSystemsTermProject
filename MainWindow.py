@@ -136,7 +136,7 @@ class MainWindow(QMainWindow):
         #
 
         self.studentClub.backToStudentButton.clicked.connect(
-            lambda: self.back_to_student_page()
+            lambda: self.go_to_student_page()
         )
 
         self.studentClub.joinButton.clicked.connect(
@@ -152,7 +152,7 @@ class MainWindow(QMainWindow):
         #
 
         self.facultyClub.backToFacultyButton.clicked.connect(
-            lambda: self.back_to_faculty_page()
+            lambda: self.go_to_faculty_page()
         )
 
         self.facultyClub.createEventButton.clicked.connect(
@@ -215,12 +215,6 @@ class MainWindow(QMainWindow):
         self.facultyClub.set_user_id(self.faculty.thisUserID)  # Pass the faculty ID to the club page
 
         self.stackedWidget.setCurrentWidget(self.facultyClub)
-
-    def back_to_student_page(self):
-        self.stackedWidget.setCurrentWidget(self.student)
-
-    def back_to_faculty_page(self):
-        self.stackedWidget.setCurrentWidget(self.faculty)
 
     def join_club(self):
         # Show a confirmation dialog before joining the club
@@ -285,11 +279,13 @@ class MainWindow(QMainWindow):
 
         if dialog.exec() == QDialog.DialogCode.Accepted:
             try:
+                print("Creating event with data:", dialog.get_event_data())
                 self.facultyClub.create_event(dialog.get_event_data())
             except Exception as e:
                 QMessageBox.critical(self, "Could not create", str(e))
                 return
 
+            print("Event created successfully 3.")
             self.go_to_faculty_club_page(self.facultyClub.thisClubName, True)
 
 

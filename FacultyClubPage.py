@@ -25,11 +25,12 @@ class FacultyClub(QWidget):
 
     def set_club_advisor(self):
 
-        # query for club advisor
+        # query for club advisor for the current year
         advisor = db.fetch("SELECT f.name "
                            "FROM Faculty f "
                            "JOIN Advise a ON f.id = a.facultyID "
-                           "WHERE a.clubName = %s", (self.thisClubName,))
+                           "WHERE a.clubName = %s " \
+                           "AND a.adviseYear = YEAR(CURDATE()) - (MONTH(CURDATE()) < 8)", (self.thisClubName,))
 
         self.advisorLabel.setText(f"Advisor: {advisor[0]['name'] if advisor else 'No advisor found'}")
 
