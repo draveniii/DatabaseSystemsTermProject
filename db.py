@@ -37,6 +37,7 @@ def execute(sql, params=()):
     conn = get_connection()
     cursor = conn.cursor()
     try:
+        print("Executing")
         cursor.execute(sql, params)
         conn.commit()
     except mysql.connector.Error:

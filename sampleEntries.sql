@@ -16,8 +16,8 @@
 -- Optional reset so the file can be re-run (children first, to satisfy FKs)
 delete from Meetings;
 delete from Events;
-delete from Member;
 delete from Advise;
+delete from Member;
 delete from Student;
 delete from Faculty;
 delete from Club;
@@ -501,10 +501,10 @@ insert into Meetings (meetingDate, startTime, clubName, endTime, classroom, meet
 -- Expected: Student 30, Faculty 8, Club 12, Advise 36, Member 165,
 --           Events 31, Meetings 48
 -- ---------------------------------------------------------------------------
-select 'Student' as tbl, count(*) as n from Student
-union all select 'Faculty',  count(*) from Faculty
-union all select 'Club',     count(*) from Club
-union all select 'Advise',   count(*) from Advise
-union all select 'Member',   count(*) from Member
-union all select 'Events',   count(*) from Events
-union all select 'Meetings', count(*) from Meetings;
+-- select 'Student' as tbl, count(*) as n from Student
+-- union all select 'Faculty',  count(*) from Faculty
+-- union all select 'Club',     count(*) from Club
+-- union all select 'Advise',   count(*) from Advise
+-- union all select 'Member',   count(*) from Member
+-- union all select 'Events',   count(*) from Events
+-- union all select 'Meetings', count(*) from Meetings;

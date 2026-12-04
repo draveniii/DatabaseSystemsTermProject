@@ -9,7 +9,7 @@ To set up the database:
     "password": "password",
     "database": "database"
     }
-3. run: python DatabaseSetup.py
+3. run: python DatabaseSetup.py #NOTE: inserts premade entries as well
 
 To run the python program:
 python MainWindow.py
