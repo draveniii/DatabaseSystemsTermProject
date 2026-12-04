@@ -1,6 +1,6 @@
 # MainWindow.py
-from PyQt6 import uic
-from PyQt6.QtWidgets import QMainWindow, QApplication, QMessageBox, QDialog
+from PyQt6 import uic # type: ignore
+from PyQt6.QtWidgets import QMainWindow, QApplication, QMessageBox, QDialog # type: ignore
 import sys
 
 from UserTypePage import UserType

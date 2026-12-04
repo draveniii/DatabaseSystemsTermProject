@@ -5,7 +5,7 @@
 import json
 from pathlib import Path
 
-import mysql.connector
+import mysql.connector # type: ignore
 
 CONFIG_FILE = Path(__file__).resolve().with_name("db_config.json")
 
